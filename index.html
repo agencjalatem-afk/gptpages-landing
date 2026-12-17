@@ -2,109 +2,91 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GPT Pages – zrób stronę internetową, rozmawiając. Za darmo i bez konta</title>
   <meta name="description" content="Napisz, czym się zajmujesz, a strona internetowa powstanie w trakcie rozmowy. Po polsku, bez konta i bez edytora. Publikacja za darmo, plan Pro za 39 zł miesięcznie.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="GPT Pages – zrób stronę internetową, rozmawiając">
   <meta property="og:description" content="Napisz, czym się zajmujesz. Wyjdzie z tego strona internetowa. Za darmo i bez zakładania konta.">
-  <meta name="theme-color" content="#FEF7F4">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
 
-  <header class="top" data-top>
-    <div class="wrap top__in">
-      <a class="logo" href="#" aria-label="GPT Pages – początek strony">
-        <span class="logo__pill">GPT</span><span class="logo__word">PAGES</span>
-      </a>
-      <nav class="top__nav" aria-label="Główna nawigacja">
-        <a href="#jak-to-dziala">Jak to działa</a>
-        <a href="#dla-kogo">Dla kogo</a>
-        <a href="#cennik">Cennik</a>
-        <a href="#pytania">Pytania</a>
-      </nav>
-      <a class="top__phone" href="tel:+48691899412" aria-label="Zadzwoń: +48 691 899 412" data-cta="telefon-nawigacja">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-        <span>+48 691 899 412</span>
-      </a>
-      <a class="btn btn--small" href="https://gptpages.pl/" data-cta="nawigacja">Zrób stronę za darmo</a>
-    </div>
-  </header>
+  <!-- Pole sygnałowe: siatka punktów za otwarciem i definicją (rysuje app.js) -->
+  <div class="field" data-field aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 2.2 9.4 2c.5 0 .9.3 1.1.7l1.4 3.6c.2.4 0 .9-.3 1.2L9.8 9.2a13.5 13.5 0 0 0 5 5l1.7-1.8c.3-.3.8-.5 1.2-.3l3.6 1.4c.4.2.7.6.7 1.1l-.2 2.8c0 1.6-1.4 2.8-3 2.7C10.4 19.6 4.4 13.6 3.8 5.2c-.1-1.6 1.1-3 2.8-3z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 48 23">
+      <mask id="m-mark"><rect width="48" height="23" rx="11.5" fill="#fff"/><text x="24" y="16.2" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="-.2" fill="#000">GPT</text></mask>
+      <rect width="48" height="23" rx="11.5" mask="url(#m-mark)"/>
+    </symbol>
+  </svg>
 
   <main id="tresc">
 
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-h">
-      <div class="wrap hero__in">
-        <div class="hero__copy">
-          <h1 id="hero-h"><span>Napisz, czym się zajmujesz.</span> <span>Wyjdzie z tego strona internetowa.</span></h1>
-          <p class="lead">Bot dopytuje, Ty odpowiadasz zwykłymi zdaniami, a obok powstaje strona. Prosta jest gotowa w kilkanaście minut. Gdy coś się u Ciebie zmieni, piszesz jedno zdanie i po sprawie.</p>
-          <div class="hero__actions">
-            <a class="btn" href="https://gptpages.pl/" data-cta="hero">Zrób stronę za darmo</a>
-            <a class="textlink" href="#cennik">Zobacz cennik</a>
-          </div>
-          <p class="micro">Bez zakładania konta. Klikasz i od razu rozmawiasz z botem.</p>
-        </div>
+    <!-- 1. OTWARCIE: plakat dzielony -->
+    <section class="opening" aria-labelledby="hero-h" data-field-on>
+      <a class="mark" href="#" aria-label="GPT Pages – początek strony"><svg><use href="#i-mark"/></svg></a>
+      <h1 id="hero-h" class="t-display opening__title">
+        <span>© GPT Pages</span>
+        <span>Strona www</span>
+        <span>z rozmowy</span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href="https://gptpages.pl/" data-cta="hero"><svg aria-hidden="true"><use href="#i-chat"/></svg>Zrób stronę za darmo</a>
+        <a class="btn btn--dark" href="tel:+48691899412" data-cta="telefon-hero"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń 691 899 412</a>
+      </div>
+      <a class="cue" href="#definicja">Przewiń<i></i></a>
+    </section>
 
-        <div class="hero__stage">
-          <div class="hero__pill" aria-hidden="true"></div>
-          <p class="sr-only">Pokaz działania: w rozmowie z botem krok po kroku powstaje przykładowa strona warsztatu samochodowego, a na końcu zostaje opublikowana.</p>
-          <div class="frame frame--hero" aria-hidden="true">
-            <div class="frame__bar">
-              <span class="status" data-demo-status data-state="empty"><i></i><b>Nowa strona</b></span>
-              <span class="pill-btn" data-demo-publish hidden>Opublikuj</span>
-            </div>
-            <div class="frame__split">
-              <div class="frame__chat" data-demo-chat></div>
-              <div class="frame__preview"><div class="frame__body" data-demo-site></div></div>
-            </div>
-          </div>
-          <button class="demo-toggle" type="button" data-demo-toggle aria-pressed="false">Zatrzymaj pokaz</button>
+    <!-- 2. DEFINICJA nad polem -->
+    <section class="definition" id="definicja" data-field-on aria-label="Czym jest GPT Pages">
+      <p class="t-definition">GPT Pages to narzędzie, w którym stronę internetową swojej firmy robisz w rozmowie z botem AI.</p>
+    </section>
+
+    <!-- 3. ROZDZIAŁY: jeden obiekt, jedno zdanie -->
+    <section class="chapters" id="jak-to-dziala" aria-label="Jak to działa" data-chapters>
+      <div class="chapters__stage">
+        <div class="chapters__track" data-track>
+          <article class="chapter" id="rozdzial-1" aria-roledescription="slajd" aria-label="1 z 4">
+            <canvas data-object="bubble" width="250" height="330" aria-hidden="true"></canvas>
+            <p class="t-feature">Napisz, czym się zajmujesz, a strona powstanie w trakcie rozmowy.</p>
+          </article>
+          <article class="chapter" id="rozdzial-2" aria-roledescription="slajd" aria-label="2 z 4">
+            <canvas data-object="cursor" width="250" height="330" aria-hidden="true"></canvas>
+            <p class="t-feature">Kliknij dowolny element strony i napisz, co ma się w nim zmienić.</p>
+          </article>
+          <article class="chapter" id="rozdzial-3" aria-roledescription="slajd" aria-label="3 z 4">
+            <canvas data-object="clock" width="250" height="330" aria-hidden="true"></canvas>
+            <p class="t-feature">Cofnij każdą zmianę albo wróć do dowolnej opublikowanej wersji.</p>
+          </article>
+          <article class="chapter" id="rozdzial-4" aria-roledescription="slajd" aria-label="4 z 4">
+            <canvas data-object="globe" width="250" height="330" aria-hidden="true"></canvas>
+            <p class="t-feature">Opublikuj stronę za darmo albo pod własną domeną, jednym przyciskiem.</p>
+          </article>
         </div>
+        <nav class="rail" aria-label="Rozdziały">
+          <button class="tick" type="button" data-tick="0" aria-current="true" aria-label="Rozdział 1: rozmowa zamiast edytora"></button>
+          <button class="tick" type="button" data-tick="1" aria-current="false" aria-label="Rozdział 2: zmiana jednym zdaniem"></button>
+          <button class="tick" type="button" data-tick="2" aria-current="false" aria-label="Rozdział 3: cofanie i historia wersji"></button>
+          <button class="tick" type="button" data-tick="3" aria-current="false" aria-label="Rozdział 4: publikacja i domena"></button>
+        </nav>
       </div>
     </section>
 
-    <!-- JAK TO DZIAŁA -->
-    <section class="band" id="jak-to-dziala" aria-labelledby="jak-h">
-      <div class="wrap">
-        <h2 id="jak-h">Cała instrukcja obsługi mieści się w czterech zdaniach</h2>
-        <ol class="steps">
-          <li>
-            <span class="steps__n">1</span>
-            <h3>Mówisz, czym się zajmujesz</h3>
-            <p>Bot pyta o to, o co zapytałby dobry grafik: co robisz, dla kogo i jak się z Tobą skontaktować. Odpowiadasz tak, jak piszesz SMS-a.</p>
-          </li>
-          <li>
-            <span class="steps__n">2</span>
-            <h3>Patrzysz, jak powstaje</h3>
-            <p>Strona rośnie obok rozmowy. Od razu widać, jak wygląda na komputerze, a jak na telefonie.</p>
-          </li>
-          <li>
-            <span class="steps__n">3</span>
-            <h3>Klikasz Opublikuj</h3>
-            <p>Za darmo pod adresem twojanazwa.gptpages.pl. Własną domenę podepniesz w planie Pro.</p>
-          </li>
-          <li>
-            <span class="steps__n">4</span>
-            <h3>Poprawiasz, kiedy trzeba</h3>
-            <p>Piszesz „zmień numer telefonu” albo „dodaj cennik”. Możesz też kliknąć coś na stronie i napisać, co z tym zrobić.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ZMIANY JEDNYM ZDANIEM (interaktywne) -->
-    <section class="band band--tight" aria-labelledby="zmiany-h">
-      <div class="wrap split">
-        <div class="split__copy">
-          <h2 id="zmiany-h">Godziny otwarcia zmienisz szybciej, niż znajdziesz hasło do starej strony</h2>
-          <p class="lead">Znasz to: na stronie wisi cennik sprzed dwóch lat, bo każda poprawka oznacza telefon do kogoś, kto „kiedyś się tym zajmował”. Tutaj piszesz, co ma być inaczej, zerkasz na podgląd i klikasz Opublikuj.</p>
+    <!-- SPRAWDŹ SAM (interaktywne) -->
+    <section class="scene" aria-labelledby="zmiany-h">
+      <h2 id="zmiany-h" class="t-feature scene__head">Godziny otwarcia zmienisz szybciej, niż znajdziesz hasło do starej strony</h2>
+      <p class="scene__lead">Znasz to: na stronie wisi cennik sprzed dwóch lat, bo każda poprawka oznacza telefon do kogoś, kto „kiedyś się tym zajmował”. Tutaj piszesz, co ma być inaczej, zerkasz na podgląd i klikasz Opublikuj.</p>
+      <div class="scene__body try">
+        <div>
           <p class="hint" id="try-hint">Spróbuj na stronie przykładowego warsztatu. Kliknij zdanie:</p>
           <ul class="says" aria-describedby="try-hint">
             <li><button type="button" class="say" data-say="hours">W soboty pracujemy od 8 do 14</button></li>
@@ -114,129 +96,102 @@
           </ul>
           <div class="reply" data-try-reply aria-live="polite"></div>
         </div>
-        <div class="split__stage">
-          <div class="frame frame--try">
-            <div class="frame__bar">
-              <span class="status" data-try-status data-state="live"><i></i><b>Na żywo</b></span>
-              <button type="button" class="pill-btn" data-try-publish hidden>Opublikuj</button>
-            </div>
-            <div class="frame__preview"><div class="frame__body" data-try-site tabindex="0" role="group" aria-label="Podgląd przykładowej strony warsztatu"></div></div>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="status t-mono" data-try-status data-state="live"><i></i><b>Na żywo</b></span>
+            <button type="button" class="frame__btn" data-try-publish hidden>Opublikuj</button>
           </div>
+          <div class="frame__body" data-try-site tabindex="0" role="group" aria-label="Podgląd przykładowej strony warsztatu"></div>
         </div>
       </div>
     </section>
 
     <!-- KONTROLA NAD STRONĄ -->
-    <section class="band" aria-labelledby="kontrola-h">
-      <div class="wrap">
-        <h2 id="kontrola-h">Dopóki nie klikniesz Opublikuj, widzisz to tylko Ty</h2>
-        <div class="facts">
-          <div>
-            <p class="chip"><i style="background:#C98A12"></i>Wersja robocza</p>
-            <p>Każda zmiana ląduje najpierw w wersji roboczej. Możesz ją oglądać, poprawiać i zostawić na jutro.</p>
-          </div>
-          <div>
-            <p class="chip">Cofnij</p>
-            <p>Wyszło inaczej, niż miało? Jedno kliknięcie i zmiany nie ma, a do puli wraca to, co kosztowała.</p>
-          </div>
-          <div>
-            <p class="chip">Historia wersji</p>
-            <p>Opublikowane wersje zostają w historii. Do zeszłotygodniowej wrócisz tak samo łatwo jak do wczorajszej.</p>
-          </div>
-          <div>
-            <p class="chip">Twoje zdjęcia</p>
-            <p>Wysyłasz je w rozmowie i piszesz, gdzie mają trafić.</p>
-          </div>
+    <section class="scene" aria-labelledby="kontrola-h">
+      <h2 id="kontrola-h" class="t-feature scene__head">Dopóki nie klikniesz Opublikuj, widzisz to tylko Ty</h2>
+      <div class="scene__body facts">
+        <div>
+          <h3>Wersja robocza</h3>
+          <p>Każda zmiana ląduje najpierw w wersji roboczej. Możesz ją oglądać, poprawiać i zostawić na jutro.</p>
         </div>
-        <p class="note">Brakuje Ci sekcji, której jeszcze nie mamy? Napisz o tym botowi. Zbudujemy ją i damy znać, a potem dostaną ją wszyscy.</p>
+        <div>
+          <h3>Cofnij</h3>
+          <p>Wyszło inaczej, niż miało? Jedno kliknięcie i zmiany nie ma, a do puli wraca to, co kosztowała.</p>
+        </div>
+        <div>
+          <h3>Historia wersji</h3>
+          <p>Opublikowane wersje zostają w historii. Do zeszłotygodniowej wrócisz tak samo łatwo jak do wczorajszej.</p>
+        </div>
+        <div>
+          <h3>Twoje zdjęcia</h3>
+          <p>Wysyłasz je w rozmowie i piszesz, gdzie mają trafić.</p>
+        </div>
       </div>
+      <p class="note">Brakuje Ci sekcji, której jeszcze nie mamy? Napisz o tym botowi. Zbudujemy ją i damy znać, a potem dostaną ją wszyscy.</p>
     </section>
 
     <!-- DLA KOGO -->
-    <section class="band band--tight" id="dla-kogo" aria-labelledby="kogo-h">
-      <div class="wrap">
-        <h2 id="kogo-h">Znasz się na swojej robocie. Na stronach nie musisz.</h2>
-        <p class="lead">Nie zapytamy o hosting ani o to, jak działa domena. Zapytamy, co robisz i dla kogo.</p>
-        <ul class="who">
-          <li>
-            <h3>Jednoosobowa firma</h3>
-            <p class="bubble">Prowadzę biuro rachunkowe w Nowej Hucie, obsługuję małe firmy.</p>
-            <a class="textlink" href="https://gptpages.pl/" data-cta="dla-kogo-firma">Zrób stronę firmy</a>
-          </li>
-          <li>
-            <h3>Gabinet lekarski</h3>
-            <p class="bubble">Mam gabinet stomatologiczny, przyjmuję od poniedziałku do czwartku.</p>
-            <a class="textlink" href="https://gptpages.pl/" data-cta="dla-kogo-gabinet">Zrób stronę gabinetu</a>
-          </li>
-          <li>
-            <h3>Klinika lub przychodnia</h3>
-            <p class="bubble">Mamy pięcioro specjalistów i chcemy pokazać, kto kiedy przyjmuje.</p>
-            <a class="textlink" href="https://gptpages.pl/" data-cta="dla-kogo-klinika">Zrób stronę kliniki</a>
-          </li>
-          <li>
-            <h3>Warsztat samochodowy</h3>
-            <p class="bubble">Naprawiamy auta osobowe i dostawcze, wymieniamy opony.</p>
-            <a class="textlink" href="https://gptpages.pl/" data-cta="dla-kogo-warsztat">Zrób stronę warsztatu</a>
-          </li>
-          <li>
-            <h3>Fotograf i inni freelancerzy</h3>
-            <p class="bubble">Robię sesje ślubne i rodzinne, chcę pokazać zdjęcia i cennik.</p>
-            <a class="textlink" href="https://gptpages.pl/" data-cta="dla-kogo-freelancer">Zrób swoją stronę</a>
-          </li>
-        </ul>
-      </div>
+    <section class="scene" id="dla-kogo" aria-labelledby="kogo-h">
+      <h2 id="kogo-h" class="t-feature scene__head">Znasz się na swojej robocie. Na stronach nie musisz.</h2>
+      <p class="scene__lead">Nie zapytamy o hosting ani o to, jak działa domena. Zapytamy, co robisz i dla kogo.</p>
+      <ul class="scene__body who">
+        <li>
+          <h3>Jednoosobowa firma</h3>
+          <q>Prowadzę biuro rachunkowe w Nowej Hucie, obsługuję małe firmy.</q>
+          <a class="ulink t-mono" href="https://gptpages.pl/" data-cta="dla-kogo-firma">Zrób stronę firmy</a>
+        </li>
+        <li>
+          <h3>Gabinet lekarski</h3>
+          <q>Mam gabinet stomatologiczny, przyjmuję od poniedziałku do czwartku.</q>
+          <a class="ulink t-mono" href="https://gptpages.pl/" data-cta="dla-kogo-gabinet">Zrób stronę gabinetu</a>
+        </li>
+        <li>
+          <h3>Klinika lub przychodnia</h3>
+          <q>Mamy pięcioro specjalistów i chcemy pokazać, kto kiedy przyjmuje.</q>
+          <a class="ulink t-mono" href="https://gptpages.pl/" data-cta="dla-kogo-klinika">Zrób stronę kliniki</a>
+        </li>
+        <li>
+          <h3>Warsztat samochodowy</h3>
+          <q>Naprawiamy auta osobowe i dostawcze, wymieniamy opony.</q>
+          <a class="ulink t-mono" href="https://gptpages.pl/" data-cta="dla-kogo-warsztat">Zrób stronę warsztatu</a>
+        </li>
+        <li>
+          <h3>Fotograf i inni freelancerzy</h3>
+          <q>Robię sesje ślubne i rodzinne, chcę pokazać zdjęcia i cennik.</q>
+          <a class="ulink t-mono" href="https://gptpages.pl/" data-cta="dla-kogo-freelancer">Zrób swoją stronę</a>
+        </li>
+      </ul>
     </section>
 
     <!-- PORÓWNANIE -->
-    <section class="band" aria-labelledby="porownanie-h">
-      <div class="wrap">
-        <h2 id="porownanie-h">Znajomy informatyk, kreator z szablonami czy rozmowa?</h2>
-        <div class="ways">
-          <article class="way">
-            <h3>Freelancer</h3>
-            <dl>
-              <div><dt>Jak powstaje</dt><dd>Opisujesz, czego chcesz, i czekasz na projekt.</dd></div>
-              <div><dt>Ile to trwa</dt><dd>Od kilku dni do kilku tygodni.</dd></div>
-              <div><dt>Koszt na start</dt><dd>Zwykle 1 500–4 000 zł.</dd></div>
-              <div><dt>Zmiana na stronie</dt><dd>Piszesz maila, czekasz, często dopłacasz.</dd></div>
-              <div><dt>Kiedy płacisz</dt><dd>Zanim strona zacznie działać.</dd></div>
-            </dl>
-          </article>
-          <article class="way">
-            <h3>Klasyczny kreator</h3>
-            <dl>
-              <div><dt>Jak powstaje</dt><dd>Wybierasz szablon i uczysz się edytora.</dd></div>
-              <div><dt>Ile to trwa</dt><dd>Zależy, ile wieczorów na to poświęcisz.</dd></div>
-              <div><dt>Koszt na start</dt><dd>Zależy od kreatora i planu.</dd></div>
-              <div><dt>Zmiana na stronie</dt><dd>Logujesz się i szukasz, gdzie to się zmieniało.</dd></div>
-              <div><dt>Kiedy płacisz</dt><dd>Często z góry, za rok lub dłużej.</dd></div>
-            </dl>
-          </article>
-          <article class="way way--us">
-            <h3>GPT Pages</h3>
-            <dl>
-              <div><dt>Jak powstaje</dt><dd>Rozmawiasz z botem i od razu widzisz stronę.</dd></div>
-              <div><dt>Ile to trwa</dt><dd>Prosta strona: kilka–kilkanaście minut.</dd></div>
-              <div><dt>Koszt na start</dt><dd>0 zł.</dd></div>
-              <div><dt>Zmiana na stronie</dt><dd>Piszesz jedno zdanie.</dd></div>
-              <div><dt>Kiedy płacisz</dt><dd>Dopiero gdy chcesz własną domenę albo kolejne zmiany.</dd></div>
-            </dl>
-          </article>
-        </div>
+    <section class="scene" aria-labelledby="porownanie-h">
+      <h2 id="porownanie-h" class="t-feature scene__head">Znajomy informatyk, kreator z szablonami czy rozmowa?</h2>
+      <div class="scene__body">
+        <table class="compare">
+          <thead>
+            <tr><td></td><th scope="col">Freelancer</th><th scope="col">Klasyczny kreator</th><th scope="col" class="is-us">GPT Pages</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Jak powstaje</th><td data-label="Freelancer">Opisujesz, czego chcesz, i czekasz na projekt.</td><td data-label="Kreator">Wybierasz szablon i uczysz się edytora.</td><td class="is-us" data-label="GPT Pages">Rozmawiasz z botem i od razu widzisz stronę.</td></tr>
+            <tr><th scope="row">Ile to trwa</th><td data-label="Freelancer">Od kilku dni do kilku tygodni.</td><td data-label="Kreator">Zależy, ile wieczorów na to poświęcisz.</td><td class="is-us" data-label="GPT Pages">Prosta strona: kilka–kilkanaście minut.</td></tr>
+            <tr><th scope="row">Koszt na start</th><td data-label="Freelancer">Zwykle 1 500–4 000 zł.</td><td data-label="Kreator">Zależy od kreatora i planu.</td><td class="is-us" data-label="GPT Pages">0 zł.</td></tr>
+            <tr><th scope="row">Zmiana na stronie</th><td data-label="Freelancer">Piszesz maila, czekasz, często dopłacasz.</td><td data-label="Kreator">Logujesz się i szukasz, gdzie to się zmieniało.</td><td class="is-us" data-label="GPT Pages">Piszesz jedno zdanie.</td></tr>
+            <tr><th scope="row">Kiedy płacisz</th><td data-label="Freelancer">Zanim strona zacznie działać.</td><td data-label="Kreator">Często z góry, za rok lub dłużej.</td><td class="is-us" data-label="GPT Pages">Dopiero gdy chcesz własną domenę albo kolejne zmiany.</td></tr>
+          </tbody>
+        </table>
         <p class="footnote">Koszt freelancera: orientacyjne ceny stron-wizytówek w Polsce w 2026 r. według publicznych cenników i zestawień branżowych.</p>
       </div>
     </section>
 
     <!-- CENNIK -->
-    <section class="band band--tight" id="cennik" aria-labelledby="cennik-h">
-      <div class="wrap">
-        <h2 id="cennik-h">Płacisz dopiero wtedy, gdy strona już stoi</h2>
-        <p class="lead">Zrobienie strony i publikacja są za darmo. Pro przydaje się, kiedy chcesz mieć adres bez „gptpages” w nazwie albo regularnie coś zmieniać.</p>
-
+    <section class="scene" id="cennik" aria-labelledby="cennik-h">
+      <h2 id="cennik-h" class="t-feature scene__head">Płacisz dopiero wtedy, gdy strona już stoi</h2>
+      <p class="scene__lead">Zrobienie strony i publikacja są za darmo. Pro przydaje się, kiedy chcesz mieć adres bez „gptpages” w nazwie albo regularnie coś zmieniać.</p>
+      <div class="scene__body">
         <div class="plans">
           <article class="plan">
             <h3>Free</h3>
-            <p class="plan__price"><b>0 zł</b></p>
+            <p class="plan__price"><b>0 zł</b>&nbsp;</p>
             <p class="plan__sub">Bez konta, bez karty</p>
             <ul>
               <li>Stworzenie i publikacja strony</li>
@@ -248,7 +203,7 @@
           </article>
           <article class="plan">
             <h3>Pro miesięczny</h3>
-            <p class="plan__price"><b>39 zł</b> miesięcznie</p>
+            <p class="plan__price"><b>39 zł</b>miesięcznie</p>
             <p class="plan__sub">Rezygnujesz, kiedy chcesz</p>
             <ul>
               <li>Strona pod własną domeną</li>
@@ -259,9 +214,9 @@
               <li>Bez stopki GPT Pages</li>
             </ul>
           </article>
-          <article class="plan plan--year">
+          <article class="plan">
             <h3>Pro roczny</h3>
-            <p class="plan__price"><b>349 zł</b> rocznie</p>
+            <p class="plan__price"><b>349 zł</b>rocznie</p>
             <p class="plan__sub">Wychodzi ok. 29 zł miesięcznie</p>
             <ul>
               <li>Strona pod własną domeną</li>
@@ -273,15 +228,15 @@
             </ul>
           </article>
         </div>
-
         <div class="plans__cta">
           <p>Każdy zaczyna tak samo: od darmowej strony. Na Pro przechodzisz w narzędziu, jeśli uznasz, że warto.</p>
-          <a class="btn" href="https://gptpages.pl/" data-cta="cennik">Zrób stronę za darmo</a>
+          <div class="actions">
+            <a class="btn" href="https://gptpages.pl/" data-cta="cennik"><svg aria-hidden="true"><use href="#i-chat"/></svg>Zrób stronę za darmo</a>
+          </div>
         </div>
-
         <div class="counting">
           <h3>Ile kosztuje zmiana</h3>
-          <ul class="counting__grid">
+          <ul>
             <li><b>1 <small>zmiana</small></b><span>Tekst, nagłówek, telefon, zdjęcie albo link</span></li>
             <li><b>2 <small>zmiany</small></b><span>Nowa sekcja, np. cennik, opinie, galeria</span></li>
             <li><b>3 <small>zmiany</small></b><span>Nowa podstrona w menu</span></li>
@@ -293,126 +248,110 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="band" id="pytania" aria-labelledby="pytania-h">
-      <div class="wrap wrap--narrow">
-        <h2 id="pytania-h">Rozsądne pytania, krótkie odpowiedzi</h2>
-        <div class="faq">
-          <details>
-            <summary>Czy muszę zakładać konto?</summary>
-            <p>Nie. Stronę robisz bez konta i bez logowania. O e-mail poprosimy dopiero przy publikacji, żeby było wiadomo, czyja to strona.</p>
-          </details>
-          <details>
-            <summary>Ile trwa zrobienie strony?</summary>
-            <p>Prosta strona to kilka–kilkanaście minut. Rozbudowana, z kilkoma podstronami: kilkadziesiąt.</p>
-          </details>
-          <details>
-            <summary>Czy potrzebuję wiedzy technicznej?</summary>
-            <p>Nie. Jeśli umiesz napisać SMS-a, umiesz zrobić stronę. Hosting, konfigurację i publikację bierzemy na siebie.</p>
-          </details>
-          <details>
-            <summary>Czy zrobię stronę na telefonie?</summary>
-            <p>Tak. Na telefonie rozmawiasz z botem i oglądasz podgląd tak samo jak na komputerze.</p>
-          </details>
-          <details>
-            <summary>Czym jest „zmiana” i co się stanie, gdy mi się skończą?</summary>
-            <p>Zmiana to jedna rzecz zmieniona na opublikowanej stronie: nowy tekst czy zdjęcie to 1 zmiana, nowa sekcja to 2, nowa podstrona to 3. Pytania, podgląd i publikacja nic nie kosztują. Gdy zmiany się skończą, strona działa dalej. Możesz dokupić pakiet 5 zmian za 25 zł albo w planie Pro poczekać na kolejne 10 w następnym miesiącu.</p>
-          </details>
-          <details>
-            <summary>Czy domena będzie moja?</summary>
-            <p>Tak. Rejestrujemy ją na Ciebie, a po zakończeniu opłaconego okresu możesz ją przenieść, dokąd chcesz.</p>
-          </details>
-          <details>
-            <summary>Czy mogę podpiąć domenę, którą już mam?</summary>
-            <p>Tak. W planie Pro podpięcie własnej domeny nic nie kosztuje.</p>
-          </details>
-          <details>
-            <summary>Czy mogę zrezygnować w każdej chwili?</summary>
-            <p>Tak. Plan Pro działa do końca opłaconego okresu. Potem strona nie znika: wraca pod darmowy adres w domenie gptpages.pl, ze stopką „Zrobione w GPT Pages”. Domena zostaje Twoja.</p>
-          </details>
-          <details>
-            <summary>Czy mogę przenieść stronę do innego narzędzia?</summary>
-            <p>Nie. Strony zrobionej w GPT Pages nie da się wyeksportować i wolimy powiedzieć to teraz niż po fakcie. Domena jest Twoja: możesz ją zabrać i podpiąć do dowolnej innej strony.</p>
-          </details>
-          <details>
-            <summary>Czy dostanę fakturę VAT?</summary>
-            <p>Tak. Wszystkie ceny są cenami brutto, a firmy dostają fakturę VAT.</p>
-          </details>
-        </div>
+    <!-- PYTANIA -->
+    <section class="scene" id="pytania" aria-labelledby="pytania-h">
+      <h2 id="pytania-h" class="t-feature scene__head">Rozsądne pytania, krótkie odpowiedzi</h2>
+      <div class="scene__body faq">
+        <details>
+          <summary>Czy muszę zakładać konto?</summary>
+          <p>Nie. Stronę robisz bez konta i bez logowania. O e-mail poprosimy dopiero przy publikacji, żeby było wiadomo, czyja to strona.</p>
+        </details>
+        <details>
+          <summary>Ile trwa zrobienie strony?</summary>
+          <p>Prosta strona to kilka–kilkanaście minut. Rozbudowana, z kilkoma podstronami: kilkadziesiąt.</p>
+        </details>
+        <details>
+          <summary>Czy potrzebuję wiedzy technicznej?</summary>
+          <p>Nie. Jeśli umiesz napisać SMS-a, umiesz zrobić stronę. Hosting, konfigurację i publikację bierzemy na siebie.</p>
+        </details>
+        <details>
+          <summary>Czy zrobię stronę na telefonie?</summary>
+          <p>Tak. Na telefonie rozmawiasz z botem i oglądasz podgląd tak samo jak na komputerze.</p>
+        </details>
+        <details>
+          <summary>Czym jest „zmiana” i co się stanie, gdy mi się skończą?</summary>
+          <p>Zmiana to jedna rzecz zmieniona na opublikowanej stronie: nowy tekst czy zdjęcie to 1 zmiana, nowa sekcja to 2, nowa podstrona to 3. Pytania, podgląd i publikacja nic nie kosztują. Gdy zmiany się skończą, strona działa dalej. Możesz dokupić pakiet 5 zmian za 25 zł albo w planie Pro poczekać na kolejne 10 w następnym miesiącu.</p>
+        </details>
+        <details>
+          <summary>Czy domena będzie moja?</summary>
+          <p>Tak. Rejestrujemy ją na Ciebie, a po zakończeniu opłaconego okresu możesz ją przenieść, dokąd chcesz.</p>
+        </details>
+        <details>
+          <summary>Czy mogę podpiąć domenę, którą już mam?</summary>
+          <p>Tak. W planie Pro podpięcie własnej domeny nic nie kosztuje.</p>
+        </details>
+        <details>
+          <summary>Czy mogę zrezygnować w każdej chwili?</summary>
+          <p>Tak. Plan Pro działa do końca opłaconego okresu. Potem strona nie znika: wraca pod darmowy adres w domenie gptpages.pl, ze stopką „Zrobione w GPT Pages”. Domena zostaje Twoja.</p>
+        </details>
+        <details>
+          <summary>Czy mogę przenieść stronę do innego narzędzia?</summary>
+          <p>Nie. Strony zrobionej w GPT Pages nie da się wyeksportować i wolimy powiedzieć to teraz niż po fakcie. Domena jest Twoja: możesz ją zabrać i podpiąć do dowolnej innej strony.</p>
+        </details>
+        <details>
+          <summary>Czy dostanę fakturę VAT?</summary>
+          <p>Tak. Wszystkie ceny są cenami brutto, a firmy dostają fakturę VAT.</p>
+        </details>
       </div>
     </section>
 
-    <!-- TELEFON -->
-    <section class="band band--flush" id="kontakt" aria-labelledby="telefon-h">
-      <div class="wrap">
-        <div class="call">
-          <div>
-            <h2 id="telefon-h">Wolisz najpierw pogadać z człowiekiem?</h2>
-            <p>Zadzwoń. Po drugiej stronie jest ktoś, kto to narzędzie budował, a nie infolinia. Usłyszysz wprost, czy GPT Pages wystarczy na Twoją stronę, czy lepiej poszukać czegoś innego. Rozmowa nic nie kosztuje.</p>
-          </div>
-          <div class="call__side">
-            <a class="call__btn" href="tel:+48691899412" data-cta="telefon-blok">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-              +48 691 899 412
-            </a>
-            <p>Wolisz pisać? <a href="mailto:kontakt@gptpages.pl">kontakt@gptpages.pl</a></p>
-          </div>
+    <!-- ROZMOWA Z CZŁOWIEKIEM -->
+    <section class="scene" id="kontakt" aria-labelledby="telefon-h">
+      <h2 id="telefon-h" class="t-feature scene__head">Wolisz najpierw pogadać z człowiekiem?</h2>
+      <p class="scene__lead">Zadzwoń. Po drugiej stronie jest ktoś, kto to narzędzie budował, a nie infolinia. Usłyszysz wprost, czy GPT Pages wystarczy na Twoją stronę, czy lepiej poszukać czegoś innego. Rozmowa nic nie kosztuje.</p>
+      <div class="call">
+        <div class="actions">
+          <a class="btn btn--dark" href="tel:+48691899412" data-cta="telefon-blok"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń 691 899 412</a>
         </div>
+        <p>Wolisz pisać? <a href="mailto:kontakt@gptpages.pl">kontakt@gptpages.pl</a></p>
       </div>
     </section>
 
-    <!-- KOŃCOWE CTA -->
-    <section class="band band--flush" aria-labelledby="koniec-h">
-      <div class="wrap">
-        <div class="closing">
-          <h2 id="koniec-h">Zacznij od jednego zdania o tym, co robisz</h2>
-          <p>Bez konta i za darmo. Jeśli strona Ci się nie spodoba, zamykasz kartę i tyle.</p>
-          <a class="btn" href="https://gptpages.pl/" data-cta="koniec">Zrób stronę za darmo</a>
-        </div>
-      </div>
+    <!-- 4. MONUMENTALNE ZAMKNIĘCIE -->
+    <section class="signoff" aria-labelledby="koniec-h">
+      <h2 id="koniec-h" class="t-signoff">Zacznij rozmowę.</h2>
     </section>
   </main>
 
+  <!-- 5. STOPKA Z LINIĄ -->
   <footer class="foot">
-    <div class="wrap foot__in">
-      <div>
-        <a class="logo" href="#" aria-label="GPT Pages – początek strony">
-          <span class="logo__pill">GPT</span><span class="logo__word">PAGES</span>
-        </a>
-        <p class="foot__legal">Usługodawca: BE MY ART Michał Pacułt<br><a href="tel:+48691899412">+48 691 899 412</a><br><a href="mailto:kontakt@gptpages.pl">kontakt@gptpages.pl</a></p>
-      </div>
-      <nav aria-label="Stopka">
-        <a href="#jak-to-dziala">Jak to działa</a>
-        <a href="#cennik">Cennik</a>
-        <a href="#pytania">Pytania</a>
-        <a href="/regulamin">Regulamin</a>
-        <a href="/polityka-prywatnosci">Polityka prywatności</a>
-        <a href="/zglos">Zgłoś nadużycie</a>
+    <p class="foot__id">© GPT Pages</p>
+    <div class="foot__mid">
+      <p class="foot__detail">Usługodawca: BE MY ART Michał Pacułt<br><a href="mailto:kontakt@gptpages.pl">kontakt@gptpages.pl</a> · <a href="tel:+48691899412">+48 691 899 412</a></p>
+      <nav class="foot__links t-mono" aria-label="Stopka">
+        <a class="ulink" href="#cennik">Cennik</a>
+        <a class="ulink" href="#pytania">Pytania</a>
+        <a class="ulink" href="/regulamin">Regulamin</a>
+        <a class="ulink" href="/polityka-prywatnosci">Prywatność</a>
+        <a class="ulink" href="/zglos">Zgłoś nadużycie</a>
       </nav>
+    </div>
+    <div class="actions actions--compact">
+      <a class="btn" href="https://gptpages.pl/" data-cta="stopka"><svg aria-hidden="true"><use href="#i-chat"/></svg>Zrób stronę za darmo</a>
+      <a class="btn btn--dark" href="tel:+48691899412" data-cta="telefon-stopka"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń 691 899 412</a>
     </div>
   </footer>
 
   <!-- Baner zgody: pokazuje się tylko wtedy, gdy w assets/app.js ustawiony jest identyfikator GA4 -->
   <div class="consent" data-consent hidden role="dialog" aria-label="Zgoda na pliki cookie">
     <p>Używamy plików cookie do mierzenia ruchu na stronie (Google Analytics). Możesz się na to zgodzić albo zostać przy niezbędnych. Szczegóły: <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
-    <div class="consent__btns">
-      <button type="button" class="btn btn--ghost btn--small" data-consent-no>Tylko niezbędne</button>
-      <button type="button" class="btn btn--small" data-consent-yes>Zgadzam się</button>
+    <div class="actions">
+      <button type="button" class="btn btn--dark" data-consent-no>Tylko niezbędne</button>
+      <button type="button" class="btn" data-consent-yes>Zgadzam się</button>
     </div>
   </div>
 
-  <!-- Przykładowa strona używana w obu pokazach -->
+  <!-- Przykładowa strona w pokazie „Godziny otwarcia zmienisz…” -->
   <template id="tpl-site">
     <div class="site">
-      <p class="site__empty" data-empty>Tu pojawi się Twoja strona</p>
-      <section class="s-hero" data-block="hero">
-        <p class="s-name">Serwis Rondo</p>
+      <section data-block="hero">
+        <p class="s-name t-mono">Serwis Rondo</p>
         <h4 data-text="headline">Warsztat samochodowy w Krakowie</h4>
         <p class="s-sub">Naprawiamy auta osobowe i dostawcze. Wyceniamy, zanim zaczniemy.</p>
         <span class="s-btn">Zadzwoń do nas</span>
       </section>
-      <section class="s-services" data-block="services">
-        <h5>Co robimy</h5>
+      <section data-block="services">
+        <h5 class="t-mono">Co robimy</h5>
         <ul>
           <li><b>Mechanika</b><span>Przeglądy, hamulce, zawieszenie</span></li>
           <li><b>Wymiana opon</b><span>Z wyważaniem i przechowaniem</span></li>
@@ -420,16 +359,16 @@
           <li data-block="svc4"><b>Geometria kół</b><span>Pomiar i ustawienie zbieżności</span></li>
         </ul>
       </section>
-      <section class="s-pricing" data-block="pricing">
-        <h5>Cennik</h5>
+      <section data-block="pricing">
+        <h5 class="t-mono">Cennik</h5>
         <dl>
           <div><dt>Wymiana oleju z filtrem</dt><dd>od 150 zł</dd></div>
           <div><dt>Wymiana opon, komplet</dt><dd>od 120 zł</dd></div>
           <div><dt>Serwis klimatyzacji</dt><dd>od 200 zł</dd></div>
         </dl>
       </section>
-      <section class="s-contact" data-block="contact">
-        <h5>Kontakt</h5>
+      <section data-block="contact">
+        <h5 class="t-mono">Kontakt</h5>
         <p>ul. Przykładowa 12, Kraków<br>tel. 12 000 00 00</p>
         <p>Pon.–pt. 8:00–17:00<br><span data-text="sat">Sobota: nieczynne</span></p>
       </section>

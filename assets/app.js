@@ -1,4 +1,5 @@
-/* GPT Pages – strona główna. Bez zależności i bez kroku budowania. */
+/* GPT Pages – strona główna. Bez zależności i bez kroku budowania.
+   Grafiki („pole sygnałowe” i obiekty z punktów) rysuje ten plik według receptur z DESIGN.md. */
 (function () {
   'use strict';
 
@@ -10,12 +11,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-
-  /* ---------- Nagłówek: tło po przewinięciu ---------- */
-  var top = $('[data-top]');
-  function onScroll() { top.classList.toggle('is-stuck', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  var LATTICE = 6; // rozstaw siatki punktów w px CSS
 
   /* ---------- Polska typografia: bez spójników na końcu wiersza ---------- */
   function nbsp(text) { return text.replace(/(^|[\s(„])([aiouwzAIOUWZ]) (?=\S)/g, '$1$2\u00A0'); }
@@ -25,178 +21,263 @@
     while ((node = walker.nextNode())) node.nodeValue = nbsp(node.nodeValue);
   });
 
-  /* ---------- Przykładowa strona w ramce ---------- */
-  function createSite(scroller, startFull) {
+  /* ---------- Pole sygnałowe: siatka 6 px, puste znaczniki + jasne wstęgi ---------- */
+  (function signalField() {
+    var host = $('[data-field]');
+    if (!host) return;
+    var canvas = document.createElement('canvas');
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    host.appendChild(canvas);
+
+    // Szerokie elipsy światła, pochylone od lewego dołu do prawego góry.
+    // [x, y (ułamek ekranu), szerokość, wysokość (px przy 1440), siła]
+    var lights = [
+      [0.55, 0.42, 620, 230, 0.95],
+      [0.66, 0.64, 520, 190, 0.80],
+      [0.44, 0.70, 420, 150, 0.55],
+      [0.78, 0.30, 440, 160, 0.70],
+      [0.34, 0.22, 360, 130, 0.45],
+      [0.60, 0.88, 460, 150, 0.50],
+      [0.22, 0.55, 320, 120, 0.35]
+    ];
+    var ANGLE = -32 * Math.PI / 180;
+    var cosA = Math.cos(ANGLE), sinA = Math.sin(ANGLE);
+
+    // Deterministyczny szum: nierówne wstęgi i kieszenie między nimi.
+    function noise(x, y) {
+      var s = Math.sin(x * 0.0123 + y * 0.0071) * 0.5 + Math.sin(x * 0.0047 - y * 0.0161 + 1.7) * 0.5;
+      return 0.75 + 0.25 * s;
+    }
+
+    var lastW = 0;
+    function draw() {
+      var w = window.innerWidth, h = window.innerHeight;
+      if (w === lastW && canvas.height) return;
+      lastW = w;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var k = Math.max(w / 1440, 0.45);
+      var edge = Math.max(w * 0.16, 60);
+
+      for (var y = LATTICE / 2; y < h; y += LATTICE) {
+        for (var x = LATTICE / 2; x < w; x += LATTICE) {
+          // wygaszenie na skrajach
+          var side = Math.min(1, x / edge, (w - x) / edge);
+          side = side * side * (3 - 2 * side);
+          if (side <= 0.01) continue;
+
+          // światło z elips (miękkie opadanie, łączone jak warstwy)
+          var dark = 1;
+          for (var i = 0; i < lights.length; i++) {
+            var L = lights[i];
+            var dx = x - L[0] * w, dy = y - L[1] * h;
+            var u = dx * cosA - dy * sinA, v = dx * sinA + dy * cosA;
+            var rx = L[2] * k / 2, ry = L[3] * k / 2;
+            var d2 = (u * u) / (rx * rx) + (v * v) / (ry * ry);
+            dark *= 1 - L[4] * Math.exp(-d2 * 1.6);
+          }
+          var light = (1 - dark) * noise(x, y) * side;
+
+          // warstwa pustych znaczników
+          ctx.globalAlpha = 0.18 * side * (0.75 + 0.5 * Math.min(1, light * 1.5));
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 0.5;
+          ctx.strokeRect(x - 1, y - 1, 2, 2);
+
+          // warstwa pełnych znaczników, tylko w świetle
+          if (light > 0.04) {
+            ctx.globalAlpha = Math.min(0.35, light * 0.6);
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(x - 1, y - 1, 2, 2);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    draw();
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
+
+    // Pole widać tylko pod otwarciem i definicją
+    var on = $$('[data-field-on]');
+    if ('IntersectionObserver' in window) {
+      var visible = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+        host.classList.toggle('is-off', visible.size === 0);
+      }, { threshold: 0 });
+      on.forEach(function (el) { io.observe(el); });
+    }
+  })();
+
+  /* ---------- Obiekty z punktów: bryła rysowana, potem próbkowana na siatkę ---------- */
+  var SHAPES = {
+    bubble: function () {
+      var o = new Path2D();
+      o.roundRect ? o.roundRect(22, 88, 196, 144, 26) : o.rect(22, 88, 196, 144);
+      var tail = new Path2D('M58 226 L48 282 L108 226 Z');
+      var holes = [78, 120, 162].map(function (cx) { var p = new Path2D(); p.arc(cx, 160, 13, 0, Math.PI * 2); return p; });
+      return { parts: [o, tail], holes: holes };
+    },
+    cursor: function () {
+      var o = new Path2D('M66 52 L66 272 L116 224 L150 298 L184 283 L150 210 L218 210 Z');
+      var hole = new Path2D('M86 102 L86 222 L118 191 L150 260 L158 256 L126 188 L170 188 Z');
+      return { parts: [o], holes: [hole] };
+    },
+    clock: function () {
+      var o = new Path2D(); o.arc(120, 172, 104, 0, Math.PI * 2);
+      var ring = new Path2D(); ring.arc(120, 172, 86, 0, Math.PI * 2); ring.arc(120, 172, 80, 0, Math.PI * 2, true);
+      var hour = new Path2D(); hour.rect(113, 112, 14, 66);
+      var min = new Path2D(); min.rect(120, 165, 62, 14);
+      var hub = new Path2D(); hub.arc(120, 172, 13, 0, Math.PI * 2);
+      return { parts: [o], holes: [ring, hour, min, hub] };
+    },
+    globe: function () {
+      var o = new Path2D(); o.arc(120, 172, 104, 0, Math.PI * 2);
+      var mer = new Path2D(); mer.ellipse(120, 172, 50, 104, 0, 0, Math.PI * 2); mer.ellipse(120, 172, 40, 104, 0, 0, Math.PI * 2, true);
+      var axis = new Path2D(); axis.rect(114, 60, 12, 230);
+      var eq = new Path2D(); eq.rect(10, 166, 220, 12);
+      var n = new Path2D(); n.rect(10, 112, 220, 9);
+      var s = new Path2D(); s.rect(10, 223, 220, 9);
+      return { parts: [o], holes: [mer, axis, eq, n, s] };
+    }
+  };
+
+  function renderObject(canvas) {
+    var make = SHAPES[canvas.dataset.object];
+    if (!make) return;
+    var W = 250, H = 330, DEPTH = 18;
+    var shape = make();
+
+    // 1. bryła w odcieniach szarości (poza ekranem)
+    var src = document.createElement('canvas');
+    src.width = W; src.height = H;
+    var s = src.getContext('2d');
+    for (var d = DEPTH; d >= 1; d--) {           // bok: przesunięte warstwy, dużo ciemniejsze
+      s.save();
+      s.translate(d, -d * 0.55);
+      var g = 70 + Math.round((DEPTH - d) * 2.2);
+      s.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
+      shape.parts.forEach(function (p) { s.fill(p); });
+      s.restore();
+    }
+    var grad = s.createLinearGradient(30, 60, 220, 300);  // front: biel od lewej góry do szarości
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.45, '#d6d6d6');
+    grad.addColorStop(1, '#7a7a7a');
+    s.fillStyle = grad;
+    shape.parts.forEach(function (p) { s.fill(p); });
+    s.globalCompositeOperation = 'destination-out';   // wycięcia na wylot
+    for (var d2 = 0; d2 <= DEPTH; d2++) {
+      s.save(); s.translate(d2, -d2 * 0.55);
+      shape.holes.forEach(function (p) { s.fill(p); });
+      s.restore();
+    }
+    var px = s.getImageData(0, 0, W, H).data;
+
+    // 2. próbkowanie na siatkę 6 px
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    var c = canvas.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = '#fff';
+    c.strokeStyle = '#fff';
+    for (var y = LATTICE / 2; y < H; y += LATTICE) {
+      for (var x = LATTICE / 2; x < W; x += LATTICE) {
+        var i = ((y | 0) * W + (x | 0)) * 4;
+        var lum = (px[i] / 255) * (px[i + 3] / 255);
+        if (lum > 0.72) { c.globalAlpha = lum; c.fillRect(x - 1.5, y - 1.5, 3, 3); }
+        else if (lum > 0.5) { c.globalAlpha = lum * 0.9; c.fillRect(x - 1, y - 1, 2, 2); }
+        else if (lum > 0.24) { c.globalAlpha = lum * 1.1; c.lineWidth = 0.6; c.strokeRect(x - 1, y - 1, 2, 2); }
+      }
+    }
+    c.globalAlpha = 1;
+  }
+  $$('canvas[data-object]').forEach(renderObject);
+
+  /* ---------- Rozdziały: przypięta scena, slajdy zmieniane przewijaniem i znacznikami ---------- */
+  (function chapters() {
+    var section = $('[data-chapters]');
+    if (!section) return;
+    var track = $('[data-track]', section);
+    var ticks = $$('[data-tick]', section);
+    var slides = $$('.chapter', section);
+    var count = slides.length, current = -1;
+
+    function setSlide(i) {
+      if (i === current) return;
+      current = i;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      ticks.forEach(function (t, n) { t.setAttribute('aria-current', String(n === i)); });
+      slides.forEach(function (sl, n) { sl.setAttribute('aria-hidden', String(n !== i)); });
+    }
+    function range() { return section.offsetHeight - window.innerHeight; }
+    function onScroll() {
+      var p = (window.scrollY - section.offsetTop) / Math.max(1, range());
+      setSlide(Math.max(0, Math.min(count - 1, Math.floor(p * count))));
+    }
+    ticks.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var i = +t.dataset.tick;
+        window.scrollTo({ top: section.offsetTop + range() * (i + 0.5) / count, behavior: reduceMotion ? 'auto' : 'smooth' });
+        setSlide(i);
+      });
+    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
+
+  /* ---------- „Zmiana to jedno zdanie”: klikasz zdanie, strona się zmienia ---------- */
+  (function tryIt() {
+    var scroller = $('[data-try-site]');
+    if (!scroller) return;
     scroller.appendChild($('#tpl-site').content.cloneNode(true));
     var blocks = {}, texts = {}, initial = {};
     $$('[data-block]', scroller).forEach(function (el) { blocks[el.dataset.block] = el; });
     $$('[data-text]', scroller).forEach(function (el) { texts[el.dataset.text] = el; initial[el.dataset.text] = el.textContent; });
-    var empty = $('[data-empty]', scroller);
 
     function reveal(el) {
       var boxTop = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
       scroller.scrollTo({ top: Math.max(0, boxTop - 24), behavior: reduceMotion ? 'auto' : 'smooth' });
     }
     function flash(el) {
-      el.classList.remove('is-changed');
-      void el.offsetWidth; // restart animacji
-      el.classList.add('is-changed');
-      setTimeout(function () { el.classList.remove('is-changed'); }, 3300);
+      var target = el.closest('section') || el;
+      target.classList.remove('is-changed');
+      void target.offsetWidth;
+      target.classList.add('is-changed');
+      setTimeout(function () { target.classList.remove('is-changed'); }, 3500);
     }
-
-    var api = {
+    var site = {
       reset: function () {
         Object.keys(blocks).forEach(function (k) {
-          blocks[k].hidden = startFull ? (k === 'pricing' || k === 'svc4') : true;
+          blocks[k].hidden = (k === 'pricing' || k === 'svc4');
           blocks[k].classList.remove('is-changed', 'is-entering');
         });
         Object.keys(texts).forEach(function (k) { texts[k].textContent = initial[k]; });
-        empty.hidden = !!startFull;
         scroller.scrollTop = 0;
       },
-      show: function (name) {
-        var el = blocks[name];
-        empty.hidden = true;
-        el.hidden = false;
-        el.classList.add('is-entering');
-        reveal(el);
-        flash(el);
-      },
-      set: function (name, value) {
-        var el = texts[name];
-        el.textContent = nbsp(value);
-        reveal(el);
-        flash(el);
-      },
-      showAll: function () {
-        Object.keys(blocks).forEach(function (k) { blocks[k].hidden = (k === 'pricing' || k === 'svc4'); });
-        empty.hidden = true;
-      }
+      show: function (name) { var el = blocks[name]; el.hidden = false; el.classList.add('is-entering'); reveal(el); flash(el); },
+      set: function (name, value) { var el = texts[name]; el.textContent = nbsp(value); reveal(el); flash(el); }
     };
-    api.reset();
-    return api;
-  }
+    site.reset();
 
-  function setStatus(el, state) {
-    var labels = { empty: 'Nowa strona', draft: 'Wersja robocza', live: 'Na żywo' };
-    el.dataset.state = state;
-    $('b', el).textContent = labels[state];
-  }
-
-  /* ---------- Pokaz w hero: strona powstaje w trakcie rozmowy ---------- */
-  (function heroDemo() {
-    var chat = $('[data-demo-chat]');
-    var status = $('[data-demo-status]');
-    var publish = $('[data-demo-publish]');
-    var toggle = $('[data-demo-toggle]');
-    var site = createSite($('[data-demo-site]'), false);
-
-    var script = [
-      { bot: 'Jaką stronę robimy?' },
-      { user: 'Warsztat samochodowy w Krakowie. Nazywa się Serwis Rondo.', then: function () { site.show('hero'); setStatus(status, 'draft'); } },
-      { bot: 'Jest początek. Czym dokładnie się zajmujecie?' },
-      { user: 'Mechanika, wymiana opon i serwis klimatyzacji.', then: function () { site.show('services'); } },
-      { bot: 'Dodane. Jak klienci mają się z Wami kontaktować?' },
-      { user: 'Telefonicznie, od poniedziałku do piątku, 8–17.', then: function () { site.show('contact'); } },
-      { bot: 'Gotowe. Sprawdź podgląd i opublikuj, kiedy zechcesz.', then: function () { publish.hidden = false; } }
-    ];
-
-    function addMsg(kind, text) {
-      var p = document.createElement('p');
-      p.className = 'msg msg--' + kind;
-      p.textContent = nbsp(text || '');
-      chat.appendChild(p);
-      while (chat.children.length > 6) chat.removeChild(chat.firstChild);
-      return p;
-    }
-
-    if (reduceMotion) {
-      // Bez ruchu: pokazujemy gotowy efekt rozmowy.
-      script.slice(3).forEach(function (s) { addMsg(s.user ? 'user' : 'bot', s.user || s.bot); });
-      site.showAll();
-      setStatus(status, 'live');
-      return;
-    }
-
-    var userPaused = false, offscreen = false, run = 0;
-    function paused() { return userPaused || offscreen || document.hidden; }
-    function wait(ms, id) {
-      return new Promise(function (resolve, reject) {
-        var left = ms;
-        (function tick() {
-          if (id !== run) return reject(new Error('stop'));
-          if (!paused()) left -= 50;
-          if (left <= 0) return resolve();
-          setTimeout(tick, 50);
-        })();
-      });
-    }
-    async function type(el, text, id) {
-      text = nbsp(text);
-      for (var i = 1; i <= text.length; i++) {
-        el.textContent = text.slice(0, i);
-        await wait(text[i - 1] === ' ' ? 30 : 24, id);
-      }
-    }
-
-    async function play() {
-      var id = ++run;
-      try {
-        while (true) {
-          chat.textContent = '';
-          site.reset();
-          setStatus(status, 'empty');
-          publish.hidden = true;
-          await wait(700, id);
-          for (var i = 0; i < script.length; i++) {
-            var step = script[i];
-            if (step.bot) {
-              var b = addMsg('bot', '');
-              b.classList.add('is-thinking');
-              await wait(650, id);
-              b.classList.remove('is-thinking');
-              b.textContent = nbsp(step.bot);
-              await wait(900, id);
-            } else {
-              var u = addMsg('user', '');
-              await type(u, step.user, id);
-              await wait(450, id);
-            }
-            if (step.then) { step.then(); await wait(1500, id); }
-          }
-          await wait(900, id);
-          publish.classList.add('is-pressed');
-          await wait(260, id);
-          publish.classList.remove('is-pressed');
-          publish.hidden = true;
-          setStatus(status, 'live');
-          addMsg('bot', 'Opublikowane. Stronę widzą już Twoi klienci.');
-          await wait(6500, id);
-        }
-      } catch (e) { /* pokaz przerwany przez nowy przebieg */ }
-    }
-
-    toggle.addEventListener('click', function () {
-      userPaused = !userPaused;
-      toggle.setAttribute('aria-pressed', String(userPaused));
-      toggle.textContent = userPaused ? 'Wznów pokaz' : 'Zatrzymaj pokaz';
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) { offscreen = !entries[0].isIntersecting; }, { threshold: 0.15 })
-        .observe($('.hero__stage'));
-    }
-    play();
-  })();
-
-  /* ---------- „Zmiana to jedno zdanie”: klikasz zdanie, strona się zmienia ---------- */
-  (function tryIt() {
-    var scroller = $('[data-try-site]');
-    var site = createSite(scroller, true);
     var status = $('[data-try-status]');
     var publish = $('[data-try-publish]');
     var reply = $('[data-try-reply]');
     var buttons = $$('[data-say]');
-    var isPhone = window.matchMedia('(max-width: 900px)');
+    var isPhone = window.matchMedia('(max-width: 1100px)');
+
+    function setStatus(state) {
+      status.dataset.state = state;
+      $('b', status).textContent = state === 'live' ? 'Na żywo' : 'Wersja robocza';
+    }
 
     var actions = {
       hours:    { cost: '1 zmiana', text: 'Gotowe, sobota jest już w godzinach otwarcia.', run: function () { site.set('sat', 'Sobota 8:00–14:00'); } },
@@ -205,30 +286,29 @@
       pricing:  { cost: '2 zmiany', text: 'Cennik jest już na stronie, zaraz pod usługami.', run: function () { site.show('pricing'); } }
     };
 
-    function say(textContent, cost, withReset) {
+    function say(text, cost, withReset) {
       reply.textContent = '';
       var p = document.createElement('p');
-      p.textContent = nbsp(textContent);
-      if (cost) { var b = document.createElement('b'); b.textContent = cost; p.appendChild(b); }
+      p.textContent = nbsp(text);
+      if (cost) { var b = document.createElement('b'); b.className = 't-mono'; b.textContent = cost; p.appendChild(b); }
       reply.appendChild(p);
       if (withReset) {
         var again = document.createElement('button');
         again.type = 'button';
+        again.className = 'ulink t-mono';
         again.textContent = 'Zacznij od nowa';
         again.addEventListener('click', reset);
         reply.appendChild(again);
       }
     }
-
     function reset() {
       site.reset();
-      setStatus(status, 'live');
+      setStatus('live');
       publish.hidden = true;
       reply.textContent = '';
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.disabled = false; });
       buttons[0].focus();
     }
-
     buttons.forEach(function (btn) {
       btn.setAttribute('aria-pressed', 'false');
       btn.addEventListener('click', function () {
@@ -237,17 +317,15 @@
         btn.disabled = true;
         if (isPhone.matches) scroller.closest('.frame').scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
         a.run();
-        setStatus(status, 'draft');
+        setStatus('draft');
         publish.hidden = false;
         say(a.text + ' Sprawdź podgląd i kliknij Opublikuj.', a.cost, false);
       });
     });
-
     publish.addEventListener('click', function () {
-      setStatus(status, 'live');
+      setStatus('live');
       publish.hidden = true;
-      var allUsed = buttons.every(function (b) { return b.disabled; });
-      say('Opublikowane. Zmiany widzą już odwiedzający stronę.', '', allUsed);
+      say('Opublikowane. Zmiany widzą już odwiedzający stronę.', '', buttons.every(function (b) { return b.disabled; }));
     });
   })();
 
