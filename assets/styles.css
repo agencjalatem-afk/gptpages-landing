@@ -345,11 +345,11 @@ main, .foot { position: relative; z-index: 1; }
 
 .counting { margin-top: 14vh; }
 .counting h3 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); font-weight: 500; letter-spacing: -.035em; margin-bottom: 28px; }
-.counting ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--a-rule); }
+.counting ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--a-rule); }
 .counting li { padding: 24px 24px 0 0; }
 .counting li b { display: block; font-size: 56px; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
 .counting li small { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--a-muted); }
-.counting li span { display: block; margin-top: 10px; color: var(--a-muted); max-width: 26ch; }
+.counting li span { display: block; margin-top: 10px; color: var(--a-muted); max-width: 40ch; }
 .counting > p { margin-top: 32px; max-width: 640px; color: var(--a-muted); }
 
 /* Pytania */
