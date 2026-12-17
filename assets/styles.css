@@ -199,7 +199,7 @@ main, .foot { position: relative; z-index: 1; }
 }
 .chapter {
   flex: 0 0 100%; height: 100%;
-  display: grid; grid-template-rows: 1fr auto 1fr;
+  display: grid; grid-template-rows: 1fr auto auto 1fr;
   padding: 0 var(--s-40);
 }
 .chapter canvas {
@@ -208,10 +208,16 @@ main, .foot { position: relative; z-index: 1; }
   max-height: 40vh;
   margin-bottom: 4vh;
 }
-.chapter p {
-  grid-row: 2; justify-self: center;
+.chapter h3 {
+  grid-row: 2; justify-self: center; margin: 0;
   max-width: var(--measure); text-align: center; text-wrap: balance;
 }
+.chapter .chapter__note {
+  grid-row: 3; justify-self: center; align-self: start; margin: 20px 0 0;
+  max-width: 34rem; text-align: center; text-wrap: balance;
+  font-size: 1.0625rem; line-height: 1.5; color: var(--a-muted);
+}
+.signoff__note { margin: 28px auto 0; color: var(--a-muted); font-size: 1.0625rem; }
 .rail {
   position: absolute; left: 50%; bottom: 63px; transform: translateX(-50%);
   display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-12);
@@ -356,6 +362,7 @@ main, .foot { position: relative; z-index: 1; }
   font-size: 18px; font-weight: 500; letter-spacing: -.01em;
 }
 .faq summary::-webkit-details-marker { display: none; }
+.faq summary h3 { display: inline; font: inherit; letter-spacing: inherit; margin: 0; } /* SEO.md: questions are headings, drawn exactly as the summary text was */
 .faq summary::after {
   content: "+"; flex: none; font: 400 16px/1 var(--font-mono); color: var(--a-muted);
   transition: color var(--t-fast) var(--ease);
@@ -429,7 +436,8 @@ main, .foot { position: relative; z-index: 1; }
   .definition { padding: 0 24px; }
   .definition p { max-width: none; }
   .chapter { padding: 0 24px; }
-  .chapter p { max-width: 352px; font-size: 1.75rem; }
+  .chapter h3 { max-width: 352px; font-size: 1.75rem; }
+  .chapter .chapter__note { font-size: 1rem; }
   .scene { padding: 16vh 24px 8vh; }
   .facts, .counting ul { grid-template-columns: 1fr; }
   .who li { grid-template-columns: 1fr; gap: 12px; }

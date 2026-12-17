@@ -52,31 +52,36 @@
     </section>
 
     <!-- 3. ROZDZIAŁY: jeden obiekt, jedno zdanie -->
-    <section class="chapters" id="jak-to-dziala" aria-label="Jak to działa" data-chapters>
+    <section class="chapters" id="jak-to-dziala" aria-labelledby="kroki-h" data-chapters>
+      <h2 id="kroki-h" class="sr-only">Cała instrukcja obsługi mieści się w czterech zdaniach</h2>
       <div class="chapters__stage">
         <div class="chapters__track" data-track>
           <article class="chapter" id="rozdzial-1" aria-roledescription="slajd" aria-label="1 z 4">
             <canvas data-object="bubble" width="250" height="330" aria-hidden="true"></canvas>
-            <p class="t-feature">Napisz, czym się zajmujesz, a strona powstanie w trakcie rozmowy.</p>
+            <h3 class="t-feature">Mówisz, czym się zajmujesz</h3>
+            <p class="chapter__note">Bot pyta o to, o co zapytałby dobry grafik: co robisz, dla kogo i jak się z Tobą skontaktować. Odpowiadasz tak, jak piszesz SMS-a.</p>
           </article>
           <article class="chapter" id="rozdzial-2" aria-roledescription="slajd" aria-label="2 z 4">
-            <canvas data-object="cursor" width="250" height="330" aria-hidden="true"></canvas>
-            <p class="t-feature">Kliknij dowolny element strony i napisz, co ma się w nim zmienić.</p>
+            <canvas data-object="clock" width="250" height="330" aria-hidden="true"></canvas>
+            <h3 class="t-feature">Patrzysz, jak powstaje</h3>
+            <p class="chapter__note">Strona rośnie obok rozmowy. Od razu widać, jak wygląda na komputerze, a jak na telefonie.</p>
           </article>
           <article class="chapter" id="rozdzial-3" aria-roledescription="slajd" aria-label="3 z 4">
-            <canvas data-object="clock" width="250" height="330" aria-hidden="true"></canvas>
-            <p class="t-feature">Cofnij każdą zmianę albo wróć do dowolnej opublikowanej wersji.</p>
+            <canvas data-object="globe" width="250" height="330" aria-hidden="true"></canvas>
+            <h3 class="t-feature">Klikasz Opublikuj</h3>
+            <p class="chapter__note">Za darmo pod adresem twojanazwa.gptpages.pl. Własną domenę podepniesz w planie Pro.</p>
           </article>
           <article class="chapter" id="rozdzial-4" aria-roledescription="slajd" aria-label="4 z 4">
-            <canvas data-object="globe" width="250" height="330" aria-hidden="true"></canvas>
-            <p class="t-feature">Opublikuj stronę za darmo albo pod własną domeną, jednym przyciskiem.</p>
+            <canvas data-object="cursor" width="250" height="330" aria-hidden="true"></canvas>
+            <h3 class="t-feature">Poprawiasz, kiedy trzeba</h3>
+            <p class="chapter__note">Piszesz „zmień numer telefonu” albo „dodaj cennik”. Możesz też kliknąć coś na stronie i napisać, co z tym zrobić.</p>
           </article>
         </div>
         <nav class="rail" aria-label="Rozdziały">
-          <button class="tick" type="button" data-tick="0" aria-current="true" aria-label="Rozdział 1: rozmowa zamiast edytora"></button>
-          <button class="tick" type="button" data-tick="1" aria-current="false" aria-label="Rozdział 2: zmiana jednym zdaniem"></button>
-          <button class="tick" type="button" data-tick="2" aria-current="false" aria-label="Rozdział 3: cofanie i historia wersji"></button>
-          <button class="tick" type="button" data-tick="3" aria-current="false" aria-label="Rozdział 4: publikacja i domena"></button>
+          <button class="tick" type="button" data-tick="0" aria-current="true" aria-label="Krok 1: Mówisz, czym się zajmujesz"></button>
+          <button class="tick" type="button" data-tick="1" aria-current="false" aria-label="Krok 2: Patrzysz, jak powstaje"></button>
+          <button class="tick" type="button" data-tick="2" aria-current="false" aria-label="Krok 3: Klikasz Opublikuj"></button>
+          <button class="tick" type="button" data-tick="3" aria-current="false" aria-label="Krok 4: Poprawiasz, kiedy trzeba"></button>
         </nav>
       </div>
     </section>
@@ -310,6 +315,7 @@
     <!-- 4. MONUMENTALNE ZAMKNIĘCIE -->
     <section class="signoff" aria-labelledby="koniec-h">
       <h2 id="koniec-h" class="t-signoff">Zacznij rozmowę.</h2>
+      <p class="signoff__note">Bez konta i za darmo. Jeśli strona Ci się nie spodoba, zamykasz kartę i tyle.</p>
     </section>
   </main>
 
